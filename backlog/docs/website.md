@@ -14,7 +14,7 @@ The site in `docs/`, published at https://corentingautier.dev/macos-start-menu/.
 
 ## Look
 
-- Built on the shared design system (https://corentingautier.dev/design-system/, source in the portfolio repo): each page links `ds.css`, then `docs/style.css`, and the `lines.js` module (waves behind the hero title, two section rules). Dark only.
+- Built on the shared design system (https://corentingautier.dev/design-system/, source in the portfolio repo): each page links `ds.css`, then `docs/style.css`, and the `lines.js` module (two section rules). Dark only.
 - `docs/style.css` holds only what is specific to the site: the keycaps (`.key`), the hero, the feature grid, the tips, the shortcuts table, the FAQ, the install steps and commands. Everything else (tokens, grid, header, type, chips, rows, cards, lists, footer) comes from the system: use its classes rather than adding CSS.
 - Layout follows the system: 12-column grid, `.sec-head` opening every section, secondary content on the column 7 axis. Use logical properties so Arabic mirrors.
 - `docs/src/og.html` renders `docs/img/og.jpg` (see Build and release › Website screenshots).

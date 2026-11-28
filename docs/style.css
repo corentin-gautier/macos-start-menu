@@ -63,16 +63,7 @@
   padding-bottom: 0;
 }
 
-.hero__waves {
-  position: absolute;
-  top: 2.5rem;
-  inset-inline-end: 0;
-  width: min(54%, 45rem);
-  height: auto;
-  aspect-ratio: 720 / 500;
-}
-
-.hero > :not(.hero__waves) {
+.hero > * {
   position: relative;
 }
 
