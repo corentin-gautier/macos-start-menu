@@ -1,0 +1,342 @@
+/*
+ * macOS Start Menu site: only what is specific to it.
+ * Tokens, base, grid and components come from the shared design system
+ * (https://corentingautier.dev/design-system/ds.css), linked before this file.
+ */
+
+/* Scripts without an italic or with joined letters: no faked italic, no tight tracking */
+.section-title,
+.subtitle,
+.voice-design {
+  font-synthesis: none;
+}
+
+:is(:lang(ar), :lang(hi), :lang(bn)) :is(.display, .title, .row__title, .card__title, .section-title) {
+  letter-spacing: 0;
+}
+
+.wordmark img {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* A key of the keyboard */
+.key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.7em;
+  height: 1.7em;
+  margin: 0 0.1em;
+  padding: 0 0.35em;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--band);
+  box-shadow: 0 2px 0 var(--line-strong);
+  color: var(--fg);
+  font: 500 0.85em/1 var(--mono);
+  vertical-align: 0.05em;
+}
+
+.key.pulse {
+  animation: tap 2.4s ease-in-out infinite;
+}
+
+@keyframes tap {
+  78% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 var(--line-strong);
+    transform: translateY(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key.pulse {
+    animation: none;
+  }
+}
+
+/* Hero: icon and title over the waves, text left, the top of the panel right, cut by the section edge */
+
+.hero {
+  position: relative;
+  padding-top: clamp(3rem, calc(6.7 * var(--vw)), 6rem);
+  padding-bottom: 0;
+}
+
+.hero__waves {
+  position: absolute;
+  top: 2.5rem;
+  inset-inline-end: 0;
+  width: min(54%, 45rem);
+  height: auto;
+  aspect-ratio: 720 / 500;
+}
+
+.hero > :not(.hero__waves) {
+  position: relative;
+}
+
+.hero__icon {
+  width: clamp(4.5rem, calc(8 * var(--vw)), 7rem);
+  margin-bottom: 1.5rem;
+}
+
+.hero__text {
+  margin-top: 2rem;
+}
+
+.hero__tagline {
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.hero__tagline strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.hero .chips {
+  margin-top: 1.75rem;
+}
+
+.chips a {
+  text-decoration: none;
+}
+
+.chips > li:has(a):hover {
+  border-color: var(--accent);
+}
+
+.hero__shot {
+  overflow: hidden;
+  aspect-ratio: 1 / 0.8;
+  margin-top: 3rem;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  background: var(--band);
+}
+
+.hero__shot img {
+  width: 100%;
+}
+
+/* Features: three by three, a rule above each */
+
+.features {
+  display: grid;
+  grid-template-columns: subgrid;
+  border-bottom: 1px solid var(--line);
+}
+
+.features > li {
+  grid-column: 1 / -1;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.features .key {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.features h3 {
+  font-size: var(--t-body);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.features p {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+
+/* A recommendation: title left, text on the column 7 axis */
+
+.tip {
+  align-items: start;
+  margin-top: clamp(3rem, calc(4.5 * var(--vw)), 4rem);
+}
+
+.tip__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tip__head .key {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.tip__body p {
+  color: var(--muted);
+}
+
+.tip__body .cta {
+  margin-top: 0.75rem;
+}
+
+.split {
+  align-items: center;
+}
+
+.card__media img {
+  aspect-ratio: 1;
+}
+
+/* Shortcuts: the descriptions start on the column 7 axis */
+
+.shortcuts {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.shortcuts td {
+  padding-block: 0.9rem;
+  border-block: 1px solid var(--line);
+}
+
+.shortcuts td:first-child {
+  width: calc(50% + var(--gap) / 2);
+  padding-inline-end: var(--gap);
+}
+
+.shortcuts td:last-child {
+  color: var(--muted);
+}
+
+/* The arrow keys keep their order in right-to-left text */
+[dir="rtl"] .shortcuts tr:nth-child(3) td:first-child {
+  direction: ltr;
+  text-align: right;
+}
+
+/* Questions: the answer on the column 7 axis */
+
+.faq {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq details {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  color: var(--muted);
+  font: 400 1.25rem/1.2 var(--mono);
+}
+
+.faq details[open] summary::after {
+  content: "−";
+}
+
+.faq p {
+  margin-top: 0.6rem;
+  color: var(--muted);
+}
+
+/* Install: numbered steps, then the Homebrew and source commands */
+
+.steps {
+  counter-reset: step;
+}
+
+.steps > li {
+  counter-increment: step;
+}
+
+.steps .row__head::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--muted);
+  font-size: var(--t-title);
+  font-weight: 250;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.alt {
+  align-items: start;
+  margin-top: 3rem;
+}
+
+.alt > p {
+  color: var(--muted);
+}
+
+pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  background: var(--band);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+  .features > li {
+    grid-column: span 6;
+  }
+}
+
+@media (min-width: 62rem) {
+  .features > li {
+    grid-column: span 4;
+  }
+
+  .hero__text,
+  .hero__shot {
+    grid-row: 3;
+  }
+
+  .hero__text {
+    grid-column: 1 / 6;
+    margin-top: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem);
+  }
+
+  .hero__shot {
+    grid-column: 7 / -1;
+  }
+
+  .tip__body {
+    grid-column: 7 / 12;
+  }
+
+  .faq p {
+    max-width: calc(50% - var(--gap) / 2);
+    margin-inline-start: calc(50% + var(--gap) / 2);
+  }
+}

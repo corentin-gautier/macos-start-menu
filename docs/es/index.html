@@ -17,7 +17,8 @@
 <link rel="alternate" hreflang="ru" href="https://corentingautier.dev/macos-start-menu/ru/">
 <link rel="alternate" hreflang="ja" href="https://corentingautier.dev/macos-start-menu/ja/">
 <link rel="alternate" hreflang="x-default" href="https://corentingautier.dev/macos-start-menu/">
-<meta name="theme-color" content="#6a5cff">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111110">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
@@ -132,364 +133,163 @@
  }
 ]
 </script>
-<style>
-  :root {
-    --bg: #f5f5f7;
-    --surface: #ffffff;
-    --text: #1d1d1f;
-    --muted: #6e6e73;
-    --line: rgba(0, 0, 0, 0.08);
-    --accent: #0071e3;
-    --accent-text: #ffffff;
-    --key-bg: linear-gradient(#ffffff, #e9e9ee);
-    --key-border: rgba(0, 0, 0, 0.14);
-    --hero-a: #c9d8ff;
-    --hero-b: #f3d5ff;
-    --hero-c: #d6f2ff;
-    --shadow: 0 30px 80px rgba(20, 30, 60, 0.25), 0 6px 20px rgba(20, 30, 60, 0.12);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0b0b0d;
-      --surface: #161618;
-      --text: #f5f5f7;
-      --muted: #a1a1a6;
-      --line: rgba(255, 255, 255, 0.1);
-      --accent: #2997ff;
-      --key-bg: linear-gradient(#3a3a3e, #26262a);
-      --key-border: rgba(255, 255, 255, 0.16);
-      --hero-a: #1b2a55;
-      --hero-b: #3a1d4f;
-      --hero-c: #0f3a4a;
-      --shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 6px 20px rgba(0, 0, 0, 0.4);
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0b0b0d; --surface: #161618; --text: #f5f5f7; --muted: #a1a1a6;
-    --line: rgba(255, 255, 255, 0.1); --accent: #2997ff;
-    --key-bg: linear-gradient(#3a3a3e, #26262a); --key-border: rgba(255, 255, 255, 0.16);
-    --hero-a: #1b2a55; --hero-b: #3a1d4f; --hero-c: #0f3a4a;
-    --shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 6px 20px rgba(0, 0, 0, 0.4);
-  }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  /* height: auto keeps the ratio when the width shrinks (width/height
-     attributes alone stretched the screenshots). */
-  img { max-width: 100%; height: auto; display: block; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-
-  /* Hero */
-  .hero {
-    position: relative;
-    overflow: hidden;
-    padding: 96px 0 0;
-    background:
-      radial-gradient(60% 50% at 15% 10%, var(--hero-a), transparent 70%),
-      radial-gradient(50% 45% at 85% 20%, var(--hero-b), transparent 70%),
-      radial-gradient(60% 50% at 50% 100%, var(--hero-c), transparent 70%),
-      var(--bg);
-    text-align: center;
-  }
-  .app-icon { width: 128px; margin: 0 auto 18px; }
-  h1 {
-    font: 700 clamp(44px, 8vw, 80px)/1.04 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-    letter-spacing: -0.03em;
-    margin: 0 0 18px;
-  }
-  .tagline {
-    font-size: clamp(20px, 3vw, 26px);
-    line-height: 1.35;
-    color: var(--muted);
-    margin: 0 auto 32px;
-    max-width: 640px;
-  }
-  .tagline strong { color: var(--text); font-weight: 600; }
-  .key {
-    display: inline-grid;
-    place-items: center;
-    min-width: 1.7em;
-    height: 1.7em;
-    padding: 0 0.35em;
-    margin: 0 0.1em;
-    border-radius: 0.38em;
-    border: 1px solid var(--key-border);
-    background: var(--key-bg);
-    box-shadow: 0 2px 0 var(--key-border);
-    font-weight: 600;
-    color: var(--text);
-    vertical-align: 0.05em;
-    font-size: 0.85em;
-  }
-  .key.pulse { animation: tap 2.4s ease-in-out infinite; }
-  @keyframes tap {
-    0%, 70%, 100% { transform: translateY(0); box-shadow: 0 2px 0 var(--key-border); }
-    78% { transform: translateY(2px); box-shadow: 0 0 0 var(--key-border); }
-  }
-  @media (prefers-reduced-motion: reduce) { .key.pulse { animation: none; } }
-
-  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
-  .button {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 13px 24px;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 17px;
-  }
-  .button.primary { background: var(--accent); color: var(--accent-text); }
-  .button.secondary { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
-  .button:hover { text-decoration: none; filter: brightness(1.06); }
-  .note { color: var(--muted); font-size: 14px; margin: 0 0 56px; }
-
-  /* The hero shows the top of the panel, cut by the section edge. */
-  .shot-hero {
-    width: min(620px, 92%);
-    aspect-ratio: 1 / 0.8;
-    margin: 0 auto;
-    overflow: hidden;
-    border-radius: 22px 22px 0 0;
-    box-shadow: var(--shadow);
-  }
-  .shot-hero img { width: 100%; height: auto; }
-
-  /* Sections */
-  section { padding: 100px 0; border-top: 1px solid var(--line); }
-  h2 {
-    font: 700 clamp(32px, 5vw, 48px)/1.1 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-    letter-spacing: -0.02em;
-    margin: 0 0 16px;
-  }
-  .lead { color: var(--muted); font-size: 21px; max-width: 680px; margin: 0 0 48px; }
-
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .feature {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 26px;
-  }
-  .feature .icon { font-size: 28px; line-height: 1; margin-bottom: 14px; }
-  .feature h3 { font-size: 19px; margin: 0 0 6px; letter-spacing: -0.01em; }
-  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
-
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .split.reverse > :first-child { order: 2; }
-  .shot { border-radius: 22px; box-shadow: var(--shadow); }
-  .bullets { list-style: none; padding: 0; margin: 0; }
-  .bullets li { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
-  .bullets li strong { color: var(--text); font-weight: 600; }
-
-  .styles { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-  .styles figure { margin: 0; }
-  .styles figcaption { text-align: center; margin-top: 16px; font-weight: 600; }
-  .styles figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 15px; }
-
-  .steps { counter-reset: step; display: grid; gap: 16px; max-width: 760px; }
-  .step {
-    counter-increment: step;
-    display: grid; grid-template-columns: 44px 1fr; gap: 16px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px;
-  }
-  .step::before {
-    content: counter(step);
-    display: grid; place-items: center;
-    width: 36px; height: 36px; border-radius: 50%;
-    background: var(--accent); color: var(--accent-text); font-weight: 700;
-  }
-  .step h3 { margin: 4px 0 4px; font-size: 18px; }
-  .step p { margin: 0; color: var(--muted); font-size: 15px; }
-  code, pre {
-    font: 14px/1.5 ui-monospace, "SF Mono", Menlo, monospace;
-  }
-  code { background: var(--line); padding: 2px 6px; border-radius: 6px; color: var(--text); }
-  pre {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-    padding: 18px 20px; overflow-x: auto; margin: 16px 0 0;
-  }
-  pre code { background: none; padding: 0; }
-
-  .faq { max-width: 760px; }
-  .faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
-  .faq summary { cursor: pointer; font-weight: 600; font-size: 19px; list-style: none; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; float: right; color: var(--muted); font-weight: 400; }
-  .faq details[open] summary::after { content: "−"; }
-  .faq p { color: var(--muted); margin: 10px 0 0; }
-  .shortcuts { width: 100%; max-width: 560px; border-collapse: collapse; }
-  .shortcuts td { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .shortcuts td:first-child { width: 45%; white-space: nowrap; }
-  .shortcuts td:last-child { color: var(--muted); }
-
-  /* Recommended companion app */
-  .tip {
-    display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: start;
-    max-width: 760px; margin-top: 48px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px 26px;
-  }
-  .tip .glyph {
-    display: grid; place-items: center; width: 56px; height: 56px; border-radius: 15px;
-    background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
-    font-size: 26px; font-weight: 600; color: var(--text);
-  }
-  .tip h3 { font-size: 19px; margin: 2px 0 6px; letter-spacing: -0.01em; }
-  .tip p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
-  .tip a { font-weight: 600; font-size: 15px; }
-  @media (max-width: 560px) { .tip { grid-template-columns: 1fr; } }
-
-  footer { padding: 48px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-  .languages { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-  @media (max-width: 860px) {
-    .features { grid-template-columns: 1fr 1fr; }
-    .split, .styles { grid-template-columns: 1fr; gap: 32px; }
-    .split.reverse > :first-child { order: 0; }
-  }
-  @media (max-width: 560px) {
-    .wrap { padding: 0 16px; }
-    .hero { padding-top: 64px; }
-    .features { grid-template-columns: 1fr; }
-    section { padding: 72px 0; }
-  }
-</style>
+<link rel="stylesheet" href="https://corentingautier.dev/design-system/ds.css">
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="https://corentingautier.dev/design-system/lines.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
 
-<header class="hero">
-  <div class="wrap">
-    <img class="app-icon" src="../img/icon.png" width="128" height="128" alt="Icono de la app macOS Start Menu">
-    <h1>macOS Start Menu</h1>
-    <p class="tagline">Pulsa <span class="key pulse">⌘</span> sola. <strong>Todas tus apps, todos los ajustes</strong>, y ninguno de los archivos que Spotlight se empeña en mostrarte.</p>
-    <div class="actions">
-      <a class="button primary" href="https://github.com/corentin-gautier/macos-start-menu/releases/latest/download/Start-Menu.dmg">Descargar para Mac</a>
-      <a class="button secondary" href="https://github.com/corentin-gautier/macos-start-menu">Ver en GitHub</a>
-    </div>
-    <p class="note">Gratis · <a href="https://ko-fi.com/corentingautier">☕ apóyalo en Ko-fi</a> · código en GitHub · macOS 26 Tahoe o posterior · chip de Apple</p>
-  </div>
-  <div class="shot-hero">
-    <img src="../img/glass-categories.webp" width="1200" height="1200" fetchpriority="high" alt="El panel de Start Menu con el estilo Liquid Glass: apps, carpeta y ajuste fijados, archivos recientes y apps agrupadas por categoría, con los botones de cuenta y energía abajo.">
-  </div>
+<header class="site-header grid grid--band">
+  <a class="wordmark" href="https://corentingautier.dev/macos-start-menu/es/"><img src="../img/icon.png" width="28" height="28" alt=""><span>macOS Start Menu</span></a>
+  <a class="site-header__end tag" href="#languages">Español</a>
 </header>
 
-<main>
-  <section>
-    <div class="wrap">
-      <h2>Un menú Inicio para tu Mac, a una tecla de distancia.</h2>
-      <p class="lead">macOS Start Menu (un «menú Inicio» para macOS) es un lanzador de apps gratuito que trae el menú Inicio de Windows al Mac. Se abre un panel justo debajo de la barra de menús, con el campo de búsqueda ya activo: apps, carpetas y Ajustes del Sistema, nunca los documentos, archivos comprimidos o cachés que desentierra Spotlight. Ahora que Launchpad ha desaparecido en macOS Tahoe, es la forma más rápida de llegar a cualquier app.</p>
-      <div class="features">
-        <div class="feature"><div class="icon">⌘</div><h3>Pulsa Comando</h3><p>Pulsa y suelta ⌘ sola, como la tecla Windows. Los atajos como ⌘C siguen funcionando igual.</p></div>
-        <div class="feature"><div class="icon">⌕</div><h3>Búsqueda instantánea</h3><p>Al escribir, ordena tus apps y sugiere los paneles de Ajustes del Sistema que coinciden, por su nombre en español o en inglés. La interfaz está en español y los nombres de apps y carpetas siguen el idioma de tu Mac.</p></div>
-        <div class="feature"><div class="icon">⇅</div><h3>Ordena a tu manera</h3><p>A–Z, usadas recientemente, más usadas o por categoría, en cuadrícula o en lista.</p></div>
-        <div class="feature"><div class="icon">⏻</div><h3>Controles a mano</h3><p>Bloquear, cerrar sesión, reposo, reiniciar y apagar, además de App Store, Monitor de Actividad y Forzar salida.</p></div>
-        <div class="feature"><div class="icon">🗑</div><h3>Desinstalación limpia</h3><p>Haz clic derecho en una app para trasladarla a la papelera junto con las preferencias y cachés que ha dejado.</p></div>
-        <div class="feature"><div class="icon">◐</div><h3>Oculta lo que sobra</h3><p>Las apps del sistema no se pueden eliminar, pero puedes ocultar las que nunca usas.</p></div>
-        <div class="feature"><div class="icon">🕘</div><h3>Archivos recientes y fijados</h3><p>Tus últimos documentos aparecen sobre las apps. Arrastra archivos, carpetas o apps al menú para fijarlos, y arrastra los fijados para reordenarlos.</p></div>
-        <div class="feature"><div class="icon">=</div><h3>Calculadora y web</h3><p>Escribe 12*7 o 20% de 85 para ver el resultado, ejecuta tus Atajos o lleva la búsqueda a la web.</p></div>
-        <div class="feature"><div class="icon">⌥</div><h3>Tu tecla, o el logo de Apple</h3><p>Ábrelo con cualquier ⌘, el ⌘ derecho, ⌥ o la tecla Globo, o con un clic en el logo de Apple.</p></div>
+<main id="content">
+  <section class="hero section grid">
+    <svg class="hero__waves" data-waves></svg>
+    <img class="hero__icon" src="../img/icon.png" width="128" height="128" alt="Icono de la app macOS Start Menu">
+    <h1 class="hero__title display">macOS <span class="voice-design">Start</span> Menu</h1>
+    <div class="hero__text">
+    <p class="hero__tagline">Pulsa <span class="key pulse">⌘</span> sola. <strong>Todas tus apps, todos los ajustes</strong>, y ninguno de los archivos que Spotlight se empeña en mostrarte.</p>
+    <p class="hero__actions">
+      <a class="button" href="https://github.com/corentin-gautier/macos-start-menu/releases/latest/download/Start-Menu.dmg">Descargar para Mac</a>
+      <a class="button button--ghost" href="https://github.com/corentin-gautier/macos-start-menu">Ver en GitHub</a>
+    </p>
+    <ul class="chips">
+      <li>Gratis</li>
+      <li><a href="https://ko-fi.com/corentingautier">☕ apóyalo en Ko-fi</a></li>
+      <li>código en GitHub</li>
+      <li>macOS 26 Tahoe o posterior</li>
+      <li>chip de Apple</li>
+    </ul>
+    </div>
+    <div class="hero__shot"><img src="../img/glass-categories.webp" width="1200" height="1200" fetchpriority="high" alt="El panel de Start Menu con el estilo Liquid Glass: apps, carpeta y ajuste fijados, archivos recientes y apps agrupadas por categoría, con los botones de cuenta y energía abajo."></div>
+  </section>
+
+  <div class="grid"><svg class="rule" data-rule></svg></div>
+
+  <section id="features" class="section grid">
+    <div class="sec-head">
+      <h2 class="section-title">Un menú Inicio para tu Mac, a una tecla de distancia.</h2>
+      <p>macOS Start Menu (un «menú Inicio» para macOS) es un lanzador de apps gratuito que trae el menú Inicio de Windows al Mac. Se abre un panel justo debajo de la barra de menús, con el campo de búsqueda ya activo: apps, carpetas y Ajustes del Sistema, nunca los documentos, archivos comprimidos o cachés que desentierra Spotlight. Ahora que Launchpad ha desaparecido en macOS Tahoe, es la forma más rápida de llegar a cualquier app.</p>
+    </div>
+    <ul class="features">
+      <li><span class="key" aria-hidden="true">⌘</span><h3>Pulsa Comando</h3><p>Pulsa y suelta ⌘ sola, como la tecla Windows. Los atajos como ⌘C siguen funcionando igual.</p></li>
+      <li><span class="key" aria-hidden="true">⌕</span><h3>Búsqueda instantánea</h3><p>Al escribir, ordena tus apps y sugiere los paneles de Ajustes del Sistema que coinciden, por su nombre en español o en inglés. La interfaz está en español y los nombres de apps y carpetas siguen el idioma de tu Mac.</p></li>
+      <li><span class="key" aria-hidden="true">⇅</span><h3>Ordena a tu manera</h3><p>A–Z, usadas recientemente, más usadas o por categoría, en cuadrícula o en lista.</p></li>
+      <li><span class="key" aria-hidden="true">⏻</span><h3>Controles a mano</h3><p>Bloquear, cerrar sesión, reposo, reiniciar y apagar, además de App Store, Monitor de Actividad y Forzar salida.</p></li>
+      <li><span class="key" aria-hidden="true">⌫</span><h3>Desinstalación limpia</h3><p>Haz clic derecho en una app para trasladarla a la papelera junto con las preferencias y cachés que ha dejado.</p></li>
+      <li><span class="key" aria-hidden="true">◐</span><h3>Oculta lo que sobra</h3><p>Las apps del sistema no se pueden eliminar, pero puedes ocultar las que nunca usas.</p></li>
+      <li><span class="key" aria-hidden="true">◷</span><h3>Archivos recientes y fijados</h3><p>Tus últimos documentos aparecen sobre las apps. Arrastra archivos, carpetas o apps al menú para fijarlos, y arrastra los fijados para reordenarlos.</p></li>
+      <li><span class="key" aria-hidden="true">=</span><h3>Calculadora y web</h3><p>Escribe 12*7 o 20% de 85 para ver el resultado, ejecuta tus Atajos o lleva la búsqueda a la web.</p></li>
+      <li><span class="key" aria-hidden="true">⌥</span><h3>Tu tecla, o el logo de Apple</h3><p>Ábrelo con cualquier ⌘, el ⌘ derecho, ⌥ o la tecla Globo, o con un clic en el logo de Apple.</p></li>
+    </ul>
+    <aside class="tip split">
+      <div class="tip__head"><span class="key" aria-hidden="true">♥</span><h3 class="subtitle">¿Te gusta Start Menu?</h3></div>
+      <div class="tip__body">
+        <p>Start Menu es gratuito. Si te resulta útil, puedes apoyar su desarrollo invitándome a un café en Ko-fi. ¡Gracias!</p>
+        <a class="cta" href="https://ko-fi.com/corentingautier">Apóyame en Ko-fi →</a>
       </div>
-      <aside class="tip">
-        <div class="glyph" aria-hidden="true">☕</div>
-        <div>
-          <h3>¿Te gusta Start Menu?</h3>
-          <p>Start Menu es gratuito. Si te resulta útil, puedes apoyar su desarrollo invitándome a un café en Ko-fi. ¡Gracias!</p>
-          <a href="https://ko-fi.com/corentingautier">Apóyame en Ko-fi →</a>
-        </div>
-      </aside>
+    </aside>
+  </section>
+
+  <section id="search" class="section band grid grid--band">
+    <div class="sec-head">
+      <h2 class="section-title">Apps y ajustes, juntos.</h2>
+      <p>Escribe unas pocas letras: primero aparecen las apps que coinciden y después los paneles de Ajustes del Sistema relacionados.</p>
+    </div>
+    <div class="split">
+      <ul class="list">
+        <li><strong>Búsqueda tolerante</strong>: el inicio de una palabra, las iniciales o una errata bastan para encontrar la app.</li>
+        <li><strong>Ajustes por su significado</strong>: «pantallas», «wifi» o «sonido» abren el panel adecuado.</li>
+        <li><strong>Teclado ante todo</strong>: flechas para moverte, Retorno para abrir, Escape para cerrar.</li>
+      </ul>
+      <img class="frame" src="../img/glass-search.webp" width="1200" height="1200" loading="lazy" alt="Al buscar «dis» aparecen Discord y Utilidad de Discos, y después los ajustes Pantallas, Almacenamiento y Disco de arranque.">
     </div>
   </section>
 
-  <section>
-    <div class="wrap split">
-      <div>
-        <h2>Apps y ajustes, juntos.</h2>
-        <p class="lead">Escribe unas pocas letras: primero aparecen las apps que coinciden y después los paneles de Ajustes del Sistema relacionados.</p>
-        <ul class="bullets">
-          <li><strong>Búsqueda tolerante</strong>: el inicio de una palabra, las iniciales o una errata bastan para encontrar la app.</li>
-          <li><strong>Ajustes por su significado</strong>: «pantallas», «wifi» o «sonido» abren el panel adecuado.</li>
-          <li><strong>Teclado ante todo</strong>: flechas para moverte, Retorno para abrir, Escape para cerrar.</li>
-        </ul>
+  <section id="styles" class="section grid">
+    <div class="sec-head">
+      <h2 class="section-title">Liquid Glass o Clásico.</h2>
+      <p>Diseñado con el Liquid Glass nativo de macOS Tahoe. ¿Prefieres algo más plano? Cambia de estilo desde el menú de ajustes.</p>
+    </div>
+    <ul class="cards">
+      <li class="card">
+        <div class="card__media"><img src="../img/glass-categories.webp" width="1200" height="1200" loading="lazy" alt="Estilo Liquid Glass con cápsulas de cristal y botones agrupados."></div>
+        <h3 class="card__title">Liquid Glass</h3>
+        <p>Cápsulas de cristal, controles agrupados</p>
+      </li>
+      <li class="card">
+        <div class="card__media"><img src="../img/classic-list.webp" width="1200" height="1200" loading="lazy" alt="Estilo Clásico en vista de lista, cada app con su categoría."></div>
+        <h3 class="card__title">Clásico</h3>
+        <p>Plano y discreto, aquí en vista de lista</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="shortcuts" class="section band grid grid--band">
+    <div class="sec-head">
+      <h2 class="section-title">Atajos de teclado</h2>
+      <p>Todo funciona desde el teclado.</p>
+    </div>
+    <table class="shortcuts">
+      <tr><td><span class="key">⌘</span> sola</td><td>Abrir o cerrar el menú</td></tr>
+      <tr><td>Escribir</td><td>Buscar apps y ajustes</td></tr>
+      <tr><td><span class="key">←</span><span class="key">→</span><span class="key">↑</span><span class="key">↓</span></td><td>Moverse por los resultados</td></tr>
+      <tr><td><span class="key">↩</span></td><td>Abrir la selección</td></tr>
+      <tr><td><span class="key">esc</span></td><td>Cerrar</td></tr>
+      <tr><td><span class="key">⌘</span><span class="key">Q</span> con el menú abierto</td><td>Salir de Start Menu</td></tr>
+    </table>
+    <aside class="tip split">
+      <div class="tip__head"><span class="key" aria-hidden="true">⇥</span><h3 class="subtitle">Combínalo con AltTab</h3></div>
+      <div class="tip__body">
+        <p>Start Menu abre tus apps. Para cambiar entre las ventanas ya abiertas, te recomendamos <strong>AltTab</strong>: gratuito y de código abierto, trae el selector de ventanas de Windows, con vistas previas, a <span class="key">⌥</span><span class="key">⇥</span>. Juntos hacen que el Dock sea opcional.</p>
+        <a class="cta" href="https://alt-tab-macos.netlify.app/">Descargar AltTab →</a>
       </div>
-      <img class="shot" src="../img/glass-search.webp" width="1200" height="1200" loading="lazy" alt="Al buscar «dis» aparecen Discord y Utilidad de Discos, y después los ajustes Pantallas, Almacenamiento y Disco de arranque.">
+    </aside>
+  </section>
+
+  <section id="faq" class="section grid">
+    <div class="sec-head">
+      <h2 class="section-title">Preguntas frecuentes</h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿Cómo tener un menú Inicio en Mac?</summary><p>Instala macOS Start Menu, autorízalo en Privacidad y seguridad › Accesibilidad y pulsa la tecla ⌘ Comando sola. Se abre un menú Inicio al estilo de Windows debajo de la barra de menús, con todas tus apps, un campo de búsqueda y los botones de apagado.</p></details>
+      <details><summary>¿Es una alternativa a Launchpad para macOS Tahoe?</summary><p>Sí. macOS 26 Tahoe sustituyó Launchpad por la vista Apps. macOS Start Menu te ofrece una cuadrícula o lista rápida de todas tus apps, pensada para el teclado, ordenada de la A a la Z, por uso reciente, por las más usadas o por categoría.</p></details>
+      <details><summary>¿Por qué Spotlight muestra archivos cuando solo quiero apps?</summary><p>Spotlight oculta las categorías que desactivas, pero los archivos que no sabe clasificar (recursos de juegos, archivos comprimidos, cachés) siguen apareciendo. Start Menu lee directamente tus carpetas de apps, así que solo muestra apps, paneles de Ajustes del Sistema y tus carpetas principales.</p></details>
+      <details><summary>¿Pulsar ⌘ interfiere con los atajos de teclado?</summary><p>No. El menú solo se abre cuando ⌘ se pulsa y se suelta sola en menos de medio segundo. ⌘C, ⌘V y el resto de atajos funcionan como siempre.</p></details>
+      <details><summary>¿macOS Start Menu es gratis?</summary><p>Sí, se descarga gratis. El código fuente está en GitHub.</p></details>
+      <details><summary>¿Qué Mac son compatibles?</summary><p>Los Mac con chip de Apple con macOS 26 Tahoe o posterior.</p></details>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2>Liquid Glass o Clásico.</h2>
-      <p class="lead">Diseñado con el Liquid Glass nativo de macOS Tahoe. ¿Prefieres algo más plano? Cambia de estilo desde el menú de ajustes.</p>
-      <div class="styles">
-        <figure>
-          <img class="shot" src="../img/glass-categories.webp" width="1200" height="1200" loading="lazy" alt="Estilo Liquid Glass con cápsulas de cristal y botones agrupados.">
-          <figcaption>Liquid Glass<span>Cápsulas de cristal, controles agrupados</span></figcaption>
-        </figure>
-        <figure>
-          <img class="shot" src="../img/classic-list.webp" width="1200" height="1200" loading="lazy" alt="Estilo Clásico en vista de lista, cada app con su categoría.">
-          <figcaption>Clásico<span>Plano y discreto, aquí en vista de lista</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
+  <div class="grid"><svg class="rule" data-rule></svg></div>
 
-  <section>
-    <div class="wrap">
-      <h2>Atajos de teclado</h2>
-      <p class="lead">Todo funciona desde el teclado.</p>
-      <table class="shortcuts">
-        <tr><td><span class="key">⌘</span> sola</td><td>Abrir o cerrar el menú</td></tr>
-        <tr><td>Escribir</td><td>Buscar apps y ajustes</td></tr>
-        <tr><td><span class="key">←</span><span class="key">→</span><span class="key">↑</span><span class="key">↓</span></td><td>Moverse por los resultados</td></tr>
-        <tr><td><span class="key">↩</span></td><td>Abrir la selección</td></tr>
-        <tr><td><span class="key">esc</span></td><td>Cerrar</td></tr>
-        <tr><td><span class="key">⌘</span><span class="key">Q</span> con el menú abierto</td><td>Salir de Start Menu</td></tr>
-      </table>
-      <aside class="tip">
-        <div class="glyph" aria-hidden="true">⇥</div>
-        <div>
-          <h3>Combínalo con AltTab</h3>
-          <p>Start Menu abre tus apps. Para cambiar entre las ventanas ya abiertas, te recomendamos <strong>AltTab</strong>: gratuito y de código abierto, trae el selector de ventanas de Windows, con vistas previas, a <span class="key">⌥</span><span class="key">⇥</span>. Juntos hacen que el Dock sea opcional.</p>
-          <a href="https://alt-tab-macos.netlify.app/">Descargar AltTab →</a>
-        </div>
-      </aside>
+  <section id="install" class="section grid">
+    <div class="sec-head">
+      <h2 class="section-title">Instalar macOS Start Menu</h2>
+      <p>Firmada y notarizada por Apple: se abre como cualquier otra app.</p>
     </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <h2>Preguntas frecuentes</h2>
-      <div class="faq">
-        <details><summary>¿Cómo tener un menú Inicio en Mac?</summary><p>Instala macOS Start Menu, autorízalo en Privacidad y seguridad › Accesibilidad y pulsa la tecla ⌘ Comando sola. Se abre un menú Inicio al estilo de Windows debajo de la barra de menús, con todas tus apps, un campo de búsqueda y los botones de apagado.</p></details>
-        <details><summary>¿Es una alternativa a Launchpad para macOS Tahoe?</summary><p>Sí. macOS 26 Tahoe sustituyó Launchpad por la vista Apps. macOS Start Menu te ofrece una cuadrícula o lista rápida de todas tus apps, pensada para el teclado, ordenada de la A a la Z, por uso reciente, por las más usadas o por categoría.</p></details>
-        <details><summary>¿Por qué Spotlight muestra archivos cuando solo quiero apps?</summary><p>Spotlight oculta las categorías que desactivas, pero los archivos que no sabe clasificar (recursos de juegos, archivos comprimidos, cachés) siguen apareciendo. Start Menu lee directamente tus carpetas de apps, así que solo muestra apps, paneles de Ajustes del Sistema y tus carpetas principales.</p></details>
-        <details><summary>¿Pulsar ⌘ interfiere con los atajos de teclado?</summary><p>No. El menú solo se abre cuando ⌘ se pulsa y se suelta sola en menos de medio segundo. ⌘C, ⌘V y el resto de atajos funcionan como siempre.</p></details>
-        <details><summary>¿macOS Start Menu es gratis?</summary><p>Sí, se descarga gratis. El código fuente está en GitHub.</p></details>
-        <details><summary>¿Qué Mac son compatibles?</summary><p>Los Mac con chip de Apple con macOS 26 Tahoe o posterior.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section id="install">
-    <div class="wrap">
-      <h2>Instalar macOS Start Menu</h2>
-      <p class="lead">Firmada y notarizada por Apple: se abre como cualquier otra app.</p>
-      <div class="steps">
-        <div class="step"><div><h3>Descarga e instala</h3><p>Abre <a href="https://github.com/corentin-gautier/macos-start-menu/releases/latest/download/Start-Menu.dmg">Start-Menu.dmg</a> y arrastra <em>Start Menu</em> a la carpeta Aplicaciones.</p></div></div>
-        <div class="step"><div><h3>Concede acceso de Accesibilidad</h3><p>Activa <em>Start Menu</em> en Privacidad y seguridad › Accesibilidad. Es necesario para detectar la tecla ⌘ en cualquier lugar.</p></div></div>
-      </div>
-      <p style="margin-top: 32px; color: var(--muted);">O instálala con Homebrew:</p>
-      <pre><code>brew tap corentin-gautier/tap
+    <ol class="rows steps">
+      <li>
+        <div class="row__head"><h3 class="row__title">Descarga e instala</h3></div>
+        <div class="row__body"><p>Abre <a href="https://github.com/corentin-gautier/macos-start-menu/releases/latest/download/Start-Menu.dmg">Start-Menu.dmg</a> y arrastra <em>Start Menu</em> a la carpeta Aplicaciones.</p></div>
+      </li>
+      <li>
+        <div class="row__head"><h3 class="row__title">Concede acceso de Accesibilidad</h3></div>
+        <div class="row__body"><p>Activa <em>Start Menu</em> en Privacidad y seguridad › Accesibilidad. Es necesario para detectar la tecla ⌘ en cualquier lugar.</p></div>
+      </li>
+    </ol>
+    <div class="alt split">
+      <p>O instálala con Homebrew:</p>
+      <pre dir="ltr"><code>brew tap corentin-gautier/tap
 brew trust --cask corentin-gautier/tap/macos-start-menu
 brew install --cask corentin-gautier/tap/macos-start-menu</code></pre>
-      <p style="margin-top: 32px; color: var(--muted);">O compílala desde el código fuente (Xcode o las Command Line Tools):</p>
-      <pre><code>git clone https://github.com/corentin-gautier/macos-start-menu.git
+    </div>
+    <div class="alt split">
+      <p>O compílala desde el código fuente (Xcode o las Command Line Tools):</p>
+      <pre dir="ltr"><code>git clone https://github.com/corentin-gautier/macos-start-menu.git
 cd macos-start-menu
 scripts/setup-signing.sh   # una vez: certificado de firma local
 scripts/install.sh         # compila, instala y abre al iniciar sesión</code></pre>
@@ -497,22 +297,22 @@ scripts/install.sh         # compila, instala y abre al iniciar sesión</code></
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>macOS Start Menu — un proyecto independiente, sin relación con Apple.</span>
-    <span class="links"><a href="https://corentingautier.dev/">Corentin Gautier</a> · <a href="https://github.com/corentin-gautier/macos-start-menu">Código fuente en GitHub</a> · <a href="https://ko-fi.com/corentingautier">Ko-fi</a></span>
-  </div>
-  <nav class="wrap languages" aria-label="Languages">
-      <a href="https://corentingautier.dev/macos-start-menu/" hreflang="en" lang="en">English</a>
-      <a href="https://corentingautier.dev/macos-start-menu/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
-      <a href="https://corentingautier.dev/macos-start-menu/hi/" hreflang="hi" lang="hi">हिन्दी</a>
-      <a href="https://corentingautier.dev/macos-start-menu/es/" hreflang="es" lang="es">Español</a>
-      <a href="https://corentingautier.dev/macos-start-menu/ar/" hreflang="ar" lang="ar">العربية</a>
-      <a href="https://corentingautier.dev/macos-start-menu/fr/" hreflang="fr" lang="fr">Français</a>
-      <a href="https://corentingautier.dev/macos-start-menu/bn/" hreflang="bn" lang="bn">বাংলা</a>
-      <a href="https://corentingautier.dev/macos-start-menu/pt/" hreflang="pt" lang="pt">Português</a>
-      <a href="https://corentingautier.dev/macos-start-menu/ru/" hreflang="ru" lang="ru">Русский</a>
-      <a href="https://corentingautier.dev/macos-start-menu/ja/" hreflang="ja" lang="ja">日本語</a>
+<footer class="site-footer grid">
+  <p>macOS Start Menu — un proyecto independiente, sin relación con Apple.</p>
+  <p><a href="https://corentingautier.dev/">Corentin Gautier</a> · <a href="https://github.com/corentin-gautier/macos-start-menu">Código fuente en GitHub</a> · <a href="https://ko-fi.com/corentingautier">Ko-fi</a></p>
+  <nav id="languages" aria-label="Languages">
+    <ul class="languages">
+      <li><a href="https://corentingautier.dev/macos-start-menu/" hreflang="en" lang="en">English</a></li>
+      <li><a href="https://corentingautier.dev/macos-start-menu/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+      <li><a href="https://corentingautier.dev/macos-start-menu/hi/" hreflang="hi" lang="hi">हिन्दी</a></li>
+      <li><a href="https://corentingautier.dev/macos-start-menu/es/" hreflang="es" lang="es">Español</a></li>
+      <li><a href="https://corentingautier.dev/macos-start-menu/ar/" hreflang="ar" lang="ar">العربية</a></li>
+      <li><a href="https://corentingautier.dev/macos-start-menu/fr/" hreflang="fr" lang="fr">Français</a></li>
+      <li><a href="https://corentingautier.dev/macos-start-menu/bn/" hreflang="bn" lang="bn">বাংলা</a></li>
+      <li><a href="https://corentingautier.dev/macos-start-menu/pt/" hreflang="pt" lang="pt">Português</a></li>
+      <li><a href="https://corentingautier.dev/macos-start-menu/ru/" hreflang="ru" lang="ru">Русский</a></li>
+      <li><a href="https://corentingautier.dev/macos-start-menu/ja/" hreflang="ja" lang="ja">日本語</a></li>
+    </ul>
   </nav>
 </footer>
 
