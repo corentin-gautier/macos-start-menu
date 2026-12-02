@@ -66,6 +66,11 @@ struct ResultSection: Identifiable {
 
     /// View identity of an item (scroll target, hover ID).
     func key(for result: StartResult) -> String { keyPrefix + result.id }
+
+    /// Items with their flat index and key, for the views' ForEach.
+    var entries: [(index: Int, key: String, result: StartResult)] {
+        items.enumerated().map { (startIndex + $0.offset, key(for: $0.element), $0.element) }
+    }
 }
 
 enum SortMode: String, CaseIterable, Identifiable {

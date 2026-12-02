@@ -220,9 +220,13 @@ struct StartMenuView: View {
     }
 
     private func items(of section: ResultSection) -> some View {
-        ForEach(Array(section.items.enumerated()), id: \.element.id) { offset, result in
-            let index = section.startIndex + offset
-            let key = section.key(for: result)
+        // Identity = the section key, not the result ID: lazy stacks resolve
+        // scrollTo through the ForEach identity, and a pinned item's plain ID
+        // also matches its pinned tile (arrows jumped back to the top).
+        ForEach(section.entries, id: \.key) { entry in
+            let index = entry.index
+            let key = entry.key
+            let result = entry.result
             ResultView(
                 result: result,
                 asTile: section.style == .tiles,
