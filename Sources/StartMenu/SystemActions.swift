@@ -38,6 +38,20 @@ enum SystemAction: String, CaseIterable, Identifiable {
         }
     }
 
+    var supportsImmediate: Bool {
+        switch self {
+        case .logOut, .restart, .shutDown: true
+        default: false
+        }
+    }
+
+    func title(immediate: Bool) -> String {
+        guard immediate, supportsImmediate else { return title }
+        if title.hasSuffix("…") { return String(title.dropLast()) }
+        if title.hasSuffix("...") { return String(title.dropLast(3)) }
+        return title
+    }
+
     var title: String {
         switch self {
         case .appStore: L("App Store")
@@ -69,7 +83,7 @@ enum SystemAction: String, CaseIterable, Identifiable {
     }
 
     /// Runs the action. The panel is already hidden at this point.
-    func perform() {
+    func perform(immediate: Bool = false) {
         switch self {
         case .appStore: Self.openApp(bundleID: "com.apple.AppStore")
         case .activityMonitor: Self.openApp(bundleID: "com.apple.ActivityMonitor")
@@ -80,10 +94,11 @@ enum SystemAction: String, CaseIterable, Identifiable {
             break // Shown inside the panel (see StartMenuModel.showForceQuit).
         case .lock: Self.lockScreen()
         case .sleep: Self.run("/usr/bin/pmset", ["sleepnow"])
-        // The loginwindow events below show the system confirmation dialog.
-        case .logOut: Self.sendLoginwindowEvent("logo")
-        case .restart: Self.sendLoginwindowEvent("rrst")
-        case .shutDown: Self.sendLoginwindowEvent("rsdn")
+        // The loginwindow events below show the system confirmation dialog
+        // unless `immediate` is true (Option-click), which acts right away.
+        case .logOut: Self.sendLoginwindowEvent(immediate ? "rlgo" : "logo")
+        case .restart: Self.sendLoginwindowEvent(immediate ? "rest" : "rrst")
+        case .shutDown: Self.sendLoginwindowEvent(immediate ? "shut" : "rsdn")
         }
     }
 
