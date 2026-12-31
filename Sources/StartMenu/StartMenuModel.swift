@@ -606,13 +606,23 @@ final class StartMenuModel: ObservableObject {
     /// Shown after a short delay on the bottom bar buttons and the sort button.
     @Published private(set) var tooltip: Tooltip?
     private var tooltipTask: DispatchWorkItem?
+    private var optionPressed = false
+
+    func setOptionPressed(_ pressed: Bool) {
+        guard pressed != optionPressed else { return }
+        optionPressed = pressed
+        if tooltip != nil, let id = hoveredID, let content = tooltipText(for: id), let anchor = hoverFrames[id] {
+            tooltip = Tooltip(text: content.text, shortcut: content.shortcut, anchor: anchor)
+        }
+    }
 
     private func tooltipText(for id: String?) -> (text: String, shortcut: String?)? {
         guard let id else { return nil }
         if id == HoverSpace.userID { return (L("Users & Groups"), nil) }
         if id == HoverSpace.sortID { return (L("Sort and view"), nil) }
         if id == HoverSpace.settingsID { return (L("Start Menu Settings"), nil) }
-        return SystemAction.allCases.first { HoverSpace.actionID($0) == id }.map { ($0.title, $0.shortcut) }
+        return SystemAction.allCases.first { HoverSpace.actionID($0) == id }
+            .map { ($0.title(immediate: optionPressed), $0.shortcut) }
     }
 
     private func updateTooltip() {
@@ -627,7 +637,9 @@ final class StartMenuModel: ObservableObject {
             return
         }
         let task = DispatchWorkItem { [weak self] in
-            guard let self, self.hoveredID == id else { return }
+            guard let self, self.hoveredID == id,
+                  let content = self.tooltipText(for: id),
+                  let anchor = self.hoverFrames[id] else { return }
             self.tooltip = Tooltip(text: content.text, shortcut: content.shortcut, anchor: anchor)
         }
         tooltipTask = task
@@ -711,14 +723,14 @@ final class StartMenuModel: ObservableObject {
     func quit(_ app: AppEntry) { RunningApps.shared.quit(app) }
     func forceQuit(_ app: AppEntry) { RunningApps.shared.forceQuit(app) }
 
-    func perform(_ action: SystemAction) {
+    func perform(_ action: SystemAction, immediate: Bool = false) {
         if action == .forceQuit {
             showForceQuit()
             return
         }
         dismiss()
         // Let the panel disappear before keyboard-driven actions fire.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { action.perform() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { action.perform(immediate: immediate) }
     }
 
     /// Asks for confirmation inside the panel.

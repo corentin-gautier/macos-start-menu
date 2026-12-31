@@ -630,7 +630,9 @@ private struct IconButton: View {
 
     var body: some View {
         let hovered = model.hoveredID == HoverSpace.actionID(action)
-        Button { model.perform(action) } label: {
+        Button {
+            model.perform(action, immediate: NSEvent.modifierFlags.contains(.option))
+        } label: {
             Group {
                 if let url = action.appIconURL {
                     Image(nsImage: IconCache.shared.icon(for: url)).resizable().frame(width: 22, height: 22)

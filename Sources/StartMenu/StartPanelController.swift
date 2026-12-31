@@ -102,6 +102,7 @@ final class StartPanelController: NSObject, NSWindowDelegate {
         panel.setFrame(frame.offsetBy(dx: 0, dy: 8), display: false)
         panel.alphaValue = 0
         panel.makeKeyAndOrderFront(nil)
+        model.setOptionPressed(NSEvent.modifierFlags.contains(.option))
         model.mouseMoved(to: hosting?.currentMouseLocation())
         NSAnimationContext.runAnimationGroup { context in
             context.duration = 0.14
@@ -123,6 +124,7 @@ final class StartPanelController: NSObject, NSWindowDelegate {
 
     func hide() {
         guard panel.isVisible else { return }
+        model.setOptionPressed(false)
         panel.orderOut(nil)
         demoBackdrop?.hide()
     }
@@ -175,8 +177,12 @@ final class StartPanelController: NSObject, NSWindowDelegate {
 
     /// Arrow keys move the selection, Return opens it, Escape closes.
     private func installKeyMonitor() {
-        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .flagsChanged]) { [weak self] event in
             guard let self, self.panel.isKeyWindow else { return event }
+            if event.type == .flagsChanged {
+                self.model.setOptionPressed(event.modifierFlags.contains(.option))
+                return event
+            }
             let modifiers = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
 
             // Uninstall confirmation: Escape and Return (the default) cancel.
