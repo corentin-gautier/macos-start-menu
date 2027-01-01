@@ -21,6 +21,11 @@ enum SystemAction: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Option-click skips the confirmation, and so does ⌥ in the shortcut.
+    func shortcut(immediate: Bool) -> String? {
+        immediate && self == .logOut ? "⌥⇧⌘Q" : shortcut
+    }
+
     /// Symbol point size: narrow glyphs are bumped up to look as big as the
     /// others (the lock looked smaller than the log out arrow).
     var symbolSize: CGFloat {

@@ -130,7 +130,8 @@ It is needed to notice the Command key presses anywhere and to trigger
 Force Quit (⌥⌘⎋). The menu works as soon as the switch is on, no restart
 needed.
 
-Restart and Shut Down open the usual macOS confirmation dialog. The first time,
+Log Out, Restart and Shut Down open the usual macOS confirmation dialog;
+⌥-click them to act right away, as in the Apple menu. The first time,
 macOS may ask to let Start Menu control "loginwindow": accept.
 
 Uninstall: `scripts/uninstall.sh`.

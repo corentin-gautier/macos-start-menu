@@ -622,7 +622,7 @@ final class StartMenuModel: ObservableObject {
         if id == HoverSpace.sortID { return (L("Sort and view"), nil) }
         if id == HoverSpace.settingsID { return (L("Start Menu Settings"), nil) }
         return SystemAction.allCases.first { HoverSpace.actionID($0) == id }
-            .map { ($0.title(immediate: optionPressed), $0.shortcut) }
+            .map { ($0.title(immediate: optionPressed), $0.shortcut(immediate: optionPressed)) }
     }
 
     private func updateTooltip() {
